@@ -107,7 +107,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.6rem 0.9rem;
-  max-width: 460px;
+  max-width: 640px;
   padding: 0.8rem 0.9rem;
   border-radius: 20px;
 }
@@ -124,7 +124,7 @@
 }
 .cfind__pin-text { display: grid; flex: 1; min-width: 120px; }
 .cfind__pin-text small { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-700); }
-.cfind__pin-text strong { font-size: 1.05rem; color: var(--ink); }
+.cfind__pin-text strong { font-size: 0.92rem; line-height: 1.4; font-weight: 600; color: var(--ink); }
 .cfind__pin-go {
   display: inline-flex;
   align-items: center;

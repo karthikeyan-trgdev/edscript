@@ -6,19 +6,31 @@ import {
   ArrowRight, ArrowUpRight, Award, BarChart3, Briefcase, CalendarDays, ChevronDown, ChevronRight,
   Clapperboard, Clock, FileText, Film, GraduationCap, Layers, LayoutTemplate, MapPin, Megaphone,
   MessageCircle, Mic, Palette, PenLine, Quote, Rocket, Scissors, ShieldCheck, Smartphone, Sparkles,
-  Building2, Store, Target, TrendingUp, Users, Video, Wrench,
+  Building2, Store, Target, TrendingUp, Users, Video, Wrench, Wallet, Lightbulb, Search, Bot, Camera, Handshake,
 } from 'lucide-react';
 import content from '@shared/content.json';
 import CtaBanner from '../components/CtaBanner.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 import { SmartLink } from '../lib/nav.jsx';
-import { imageFor, programIcons } from '../lib/programs.js';
+import { programImage, cardImage, programIcons } from '../lib/programs.js';
 import { useLenisInstance } from '../hooks/useLenis.js';
 import usePageTitle from '../hooks/usePageTitle.js';
 import '../styles/course.css';
 import filmCreate from '@assets/images/directors/ai-filmmaking/ai-film-1.webp';
 import filmEdit from '@assets/images/directors/ai-filmmaking/ai-film-2.webp';
 import filmOutput from '@assets/images/directors/ai-filmmaking/ai-film-3.webp';
+import podPlan from '@assets/images/directors/podcast/podcast-1.webp';
+import podProduce from '@assets/images/directors/podcast/podcast-2.webp';
+import podOutput from '@assets/images/directors/podcast/podcast-3.webp';
+import brandDiscover from '@assets/images/directors/brand-storytelling/brand-1.webp';
+import brandCraft from '@assets/images/directors/brand-storytelling/brand-2.webp';
+import brandAmplify from '@assets/images/directors/brand-storytelling/brand-3.webp';
+import mktStrategize from '@assets/images/directors/digital-marketing/image-1.webp';
+import mktExecute from '@assets/images/directors/digital-marketing/image-2.webp';
+import mktOptimize from '@assets/images/directors/digital-marketing/image-3.webp';
+import socialCreate from '@assets/images/directors/social-media/image-1.webp';
+import socialProduce from '@assets/images/directors/social-media/image-2.webp';
+import socialGrow from '@assets/images/directors/social-media/image-3.webp';
 
 // Overview picture strip (course slug -> steps)
 const OVERVIEW_STEPS = {
@@ -27,18 +39,72 @@ const OVERVIEW_STEPS = {
     { src: filmEdit, label: 'Edit', alt: 'A director cutting the film on an editing timeline' },
     { src: filmOutput, label: 'Output', alt: 'A director exporting the finished film' },
   ],
+  podcasting: [
+    { src: podPlan, label: 'Plan', alt: 'A podcaster planning an episode' },
+    { src: podProduce, label: 'Produce', alt: 'A podcaster recording an episode in the studio' },
+    { src: podOutput, label: 'Output', alt: 'A podcaster publishing the finished episode' },
+  ],
+  'brand-storytelling': [
+    { src: brandDiscover, label: 'Discover', alt: 'A storyteller researching the brand and its audience' },
+    { src: brandCraft, label: 'Craft', alt: 'A storyteller shaping the brand story' },
+    { src: brandAmplify, label: 'Amplify', alt: 'A storyteller sharing the brand story across channels' },
+  ],
+  'digital-marketing': [
+    { src: mktStrategize, label: 'Strategize', alt: 'A marketer planning a campaign strategy' },
+    { src: mktExecute, label: 'Execute', alt: 'A marketer launching the campaign' },
+    { src: mktOptimize, label: 'Optimize', alt: 'A marketer reviewing results to improve the campaign' },
+  ],
+  'social-media-content-creation': [
+    { src: socialCreate, label: 'Create', alt: 'A creator planning social media content' },
+    { src: socialProduce, label: 'Produce', alt: 'A creator filming and editing content' },
+    { src: socialGrow, label: 'Grow', alt: 'A creator tracking audience growth' },
+  ],
 };
 
-// Career role pictures: assets/images/directors/<course-slug>/<file>, in the same order as course.careers
-const careerImgs = import.meta.glob('@assets/images/directors/*/*.webp', { eager: true, import: 'default' });
-const careerImg = (slug, file) => careerImgs[Object.keys(careerImgs).find((k) => k.endsWith(`/directors/${slug}/${file}`))];
+// Career role pictures, in the same order as course.careers (paths under assets/images)
+const careerImgs = import.meta.glob(
+  ['@assets/images/directors/*/*.webp', '@assets/images/career-and-business-application/*/*.webp'],
+  { eager: true, import: 'default' },
+);
+const careerImg = (file) => careerImgs[Object.keys(careerImgs).find((k) => k.endsWith(`/${file}`))];
 const CAREER_IMAGES = {
   'ai-filmmaking': [
-    { file: 'AI-assisted filmmaker.webp', icon: Clapperboard },
-    { file: 'Content and ad film producer.webp', icon: Megaphone },
-    { file: 'Video editor with AI workflows.webp', icon: Scissors },
-    { file: 'Freelance short-film.webp', icon: Film },
-    { file: 'In-house video lead.webp', icon: Building2 },
+    { file: 'directors/ai-filmmaking/AI-assisted filmmaker.webp', icon: Clapperboard },
+    { file: 'directors/ai-filmmaking/Content and ad film producer.webp', icon: Megaphone },
+    { file: 'directors/ai-filmmaking/Video editor with AI workflows.webp', icon: Scissors },
+    { file: 'directors/ai-filmmaking/Freelance short-film.webp', icon: Film },
+    { file: 'directors/ai-filmmaking/In-house video lead.webp', icon: Building2 },
+  ],
+  podcasting: [
+    { file: 'career-and-business-application/Podcasting/Podcast host.webp', icon: Mic },
+    { file: 'career-and-business-application/Podcasting/Audio and video editor.webp', icon: Scissors },
+    { file: 'career-and-business-application/Podcasting/Branded-podcast.webp', icon: Building2 },
+    { file: 'career-and-business-application/Podcasting/Interview and content lead.webp', icon: MessageCircle },
+    { file: 'career-and-business-application/Podcasting/Creator monetising.webp', icon: Wallet },
+  ],
+  'brand-storytelling': [
+    { file: 'career-and-business-application/Brand Storytelling/Brand strategist.webp', icon: Target },
+    { file: 'career-and-business-application/Brand Storytelling/marketing manager.webp', icon: Briefcase },
+    { file: 'career-and-business-application/Brand Storytelling/Content strategist.webp', icon: PenLine },
+    { file: 'career-and-business-application/Brand Storytelling/Brand designer.webp', icon: Palette },
+    { file: 'career-and-business-application/Brand Storytelling/Freelance brand consultant.webp', icon: Lightbulb },
+    { file: 'career-and-business-application/Brand Storytelling/Founder launching.webp', icon: Rocket },
+  ],
+  'digital-marketing': [
+    { file: 'career-and-business-application/AI Digital marketing/Digital marketing executive.webp', icon: Megaphone },
+    { file: 'career-and-business-application/AI Digital marketing/Performance marketer.webp', icon: TrendingUp },
+    { file: 'career-and-business-application/AI Digital marketing/SEO and content specialist.webp', icon: Search },
+    { file: 'career-and-business-application/AI Digital marketing/Social media manager.webp', icon: Smartphone },
+    { file: 'career-and-business-application/AI Digital marketing/Marketing automation specialist.webp', icon: Bot },
+    { file: 'career-and-business-application/AI Digital marketing/Freelance consultant.webp', icon: Lightbulb },
+    { file: 'career-and-business-application/AI Digital marketing/Founder running your brand.webp', icon: Rocket },
+  ],
+  'social-media-content-creation': [
+    { file: 'career-and-business-application/Social media content/Content creator.webp', icon: Video },
+    { file: 'career-and-business-application/Social media content/Social media manager.webp', icon: Smartphone },
+    { file: 'career-and-business-application/Social media content/Short-form video editor.webp', icon: Scissors },
+    { file: 'career-and-business-application/Social media content/Freelance content producer.webp', icon: Camera },
+    { file: 'career-and-business-application/Social media content/Brand-partnership creator.webp', icon: Handshake },
   ],
 };
 
@@ -239,7 +305,7 @@ function Course({ course, program, index, ready }) {
           </div>
 
           <figure className="chero__media">
-            <img src={imageFor(program.image)} alt="" width="1672" height="941" decoding="async" />
+            <img src={cardImage(program)} alt="" width="2000" height="1116" decoding="async" />
             <span className="chero__shade" aria-hidden="true" />
             <span className="chero__corner chero__corner--tl" aria-hidden="true" />
             <span className="chero__corner chero__corner--tr" aria-hidden="true" />
@@ -381,7 +447,7 @@ function Course({ course, program, index, ready }) {
         <div className="container">
           <div className="ccreate__panel">
             <div className="ccreate__bg" aria-hidden="true">
-              <img src={imageFor(program.image)} alt="" loading="lazy" decoding="async" />
+              <img src={programImage(program)} alt="" loading="lazy" decoding="async" />
             </div>
             <header className="ccreate__head" data-aos="fade-up">
               <p className="eyebrow">What you will create</p>
@@ -475,14 +541,14 @@ function Course({ course, program, index, ready }) {
             )}
           </header>
           {CAREER_IMAGES[program.slug] ? (
-          <ul className="ccar__cards">
+          <ul className="ccar__cards" data-count={course.careers.length}>
             {course.careers.map((c, i) => {
               const role = CAREER_IMAGES[program.slug][i] || {};
               const RoleIcon = role.icon || Briefcase;
               return (
               <li className="ccar__card" key={c} data-aos="fade-up" data-aos-delay={i * 70}>
                 <figure className="ccar__card-media">
-                  <img src={careerImg(program.slug, role.file)} alt="" width="1672" height="941" loading="lazy" decoding="async" />
+                  <img src={careerImg(role.file)} alt="" width="1672" height="941" loading="lazy" decoding="async" />
                 </figure>
                 <p className="ccar__card-title">
                   <RoleIcon size={16} strokeWidth={2} aria-hidden="true" />
@@ -536,7 +602,7 @@ function Course({ course, program, index, ready }) {
                   <SmartLink to={`/programs/${p.slug}`} className="cmore__card glass">
                     <span className="glass__fx" aria-hidden="true" />
                     <span className="cmore__media">
-                      <img src={imageFor(p.image)} alt="" loading="lazy" decoding="async" />
+                      <img src={cardImage(p)} alt="" loading="lazy" decoding="async" />
                       <span className="cmore__icon" aria-hidden="true"><Icon size={18} strokeWidth={2} /></span>
                     </span>
                     <span className="cmore__body">

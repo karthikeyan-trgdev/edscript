@@ -357,12 +357,12 @@
     },
     "contact": {
       "title": "Get in Touch",
-      "email": "hello@edscript.ai",
-      "phone": "+91 12345 67890",
-      "location": "Mumbai, India",
-      "whatsapp": "+91 12345 67890",
+      "email": "info@edscriptacademy.com",
+      "phone": "+91 75500 85000",
+      "location": "1st Floor, 113, Link Rd, Anand Nagar, Oshiwara, Andheri West, Mumbai, Maharashtra 400102",
+      "whatsapp": "+91 75500 85000",
       "whatsappMessage": "Hi EDSCRIPT, I would like to know more about your programmes.",
-      "mapQuery": "Mumbai, Maharashtra, India"
+      "mapQuery": "113, Link Rd, Anand Nagar, Oshiwara, Andheri West, Mumbai, Maharashtra 400102"
     },
     "copyright": "EDSCRIPT. All Rights Reserved.",
     "legal": [

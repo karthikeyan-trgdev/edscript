@@ -15,7 +15,7 @@ const { socials } = content.footer;
 
 // keyless Google Maps embed; change footer.contact.mapQuery in content.json to move the pin
 const mapQuery = info.mapQuery || info.location;
-const MAP_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=12&output=embed`;
+const MAP_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;
 const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 
 const WhatsAppIcon = () => SOCIAL_ICONS.WhatsApp;
