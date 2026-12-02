@@ -108,19 +108,25 @@ app.post('/api/enquiry', async (req, res) => {
     phone: clean(body.phone, 20),
     interest: clean(body.interest, 60),
     message: clean(body.message, 2000),
+    purpose: clean(body.purpose, 80), // home page admissions form only
   };
 
+  const { programs, contact, home } = loadContent();
+  const extra = home?.admissions?.extraInterests || [];
   const errors = {};
   if (!validName(enquiry.name)) errors.name = 'Please enter your name (letters only).';
   if (!EMAIL_RE.test(enquiry.email)) errors.email = 'Please enter a valid email address.';
   if (enquiry.phone && !validPhone(enquiry.phone)) errors.phone = 'Please enter a valid phone number (10–15 digits).';
-  const interests = [...loadContent().programs.items.map((p) => p.slug), 'not-sure'];
+  const interests = [...programs.items.map((p) => p.slug), 'not-sure', ...extra.map((x) => x.value)];
   if (!interests.includes(enquiry.interest)) errors.interest = 'Please choose an option.';
-  if (enquiry.message.length < 10) errors.message = 'Please write a short message (at least 10 characters).';
+  if (enquiry.purpose && !(home?.admissions?.purposes || []).includes(enquiry.purpose)) errors.purpose = 'Please choose an option.';
+  // the home admissions form makes the message optional (it asks for a purpose instead)
+  if (enquiry.purpose ? enquiry.message.length > 0 && enquiry.message.length < 10 : enquiry.message.length < 10) errors.message = 'Please write a short message (at least 10 characters).';
   if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the form.', errors });
 
-  const { programs, contact } = loadContent();
-  const interest = programs.items.find((p) => p.slug === enquiry.interest)?.title || contact.notSure;
+  const interest = programs.items.find((p) => p.slug === enquiry.interest)?.title
+    || extra.find((x) => x.value === enquiry.interest)?.label
+    || contact.notSure;
   const record = { id: makeId(now), createdAt: new Date(now).toISOString(), ...enquiry };
   try {
     await deliver({
@@ -136,6 +142,7 @@ app.post('/api/enquiry', async (req, res) => {
           ['Email', enquiry.email],
           ['Phone', enquiry.phone],
           ['Interested in', interest],
+          ...(enquiry.purpose ? [['Would like to', enquiry.purpose]] : []),
           ['Message', enquiry.message],
           ['Received', istTime(now)],
         ],

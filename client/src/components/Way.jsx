@@ -7,13 +7,13 @@ import '../styles/way.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const { way } = content;
 const icons = {
   compass: Compass, layers: Layers, create: PenTool, present: Presentation, rocket: Rocket,
   sparkles: Sparkles, bulb: Lightbulb, users: Users, chart: BarChart3,
 };
 
-export default function Way() {
+// data defaults to the About page copy; the home page passes its own (content.home.method)
+export default function Way({ data: way = content.way, className = "" }) {
   const root = useRef(null);
 
   useLayoutEffect(() => {
@@ -27,6 +27,7 @@ export default function Way() {
         tl.from('.way__eyebrow', { opacity: 0, y: 14, duration: 0.8 })
           // the three words land one after another: learn → create → lead
           .from('.way__word-inner', { yPercent: 115, rotate: 3, duration: 1.1, stagger: 0.14 }, 0.1)
+          .fromTo('.way__pillar', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12, clearProps: 'transform,opacity' }, 0.3)
           // then the path draws across and the five steps land along it
           .fromTo('.way__line-fill', { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: 'power2.inOut', clearProps: 'transform' }, 0.4)
           .fromTo('.way__step', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, stagger: 0.16, clearProps: 'transform,opacity' }, 0.45)
@@ -37,7 +38,7 @@ export default function Way() {
   }, []);
 
   return (
-    <section className="way" id="way" ref={root} aria-labelledby="way-title">
+    <section className={`way ${className}`.trim()} id="way" ref={root} aria-labelledby="way-title">
       <div className="way__bg" aria-hidden="true">
         <svg className="way__wave way__wave--left" viewBox="0 0 600 300" preserveAspectRatio="none">
           <path d="M0 120C120 60 260 70 380 150S560 260 600 300H0Z" />
@@ -60,7 +61,27 @@ export default function Way() {
               </Fragment>
             ))}
           </h2>
+          {way.lead && <p className="way__lead">{way.lead}</p>}
         </header>
+
+        {way.pillars && (
+          <ol className="way__pillars">
+            {way.pillars.map((p, i) => {
+              const Icon = icons[p.icon] || Sparkles;
+              return (
+                <li className="way__pillar glass" key={p.title}>
+                  <span className="glass__fx" aria-hidden="true" />
+                  <span className="way__pillar-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="way__pillar-icon" aria-hidden="true"><Icon size={24} strokeWidth={1.9} /></span>
+                  <h3 className="way__pillar-title">{p.title}</h3>
+                  <p className="way__pillar-text">{p.text}</p>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+
+        {way.stepsLabel && <p className="way__steps-label">{way.stepsLabel}</p>}
 
         <ol className="way__steps">
           <li className="way__line" aria-hidden="true"><span className="way__line-fill" /></li>

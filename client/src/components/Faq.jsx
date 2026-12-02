@@ -6,9 +6,8 @@ import faqBg from '@assets/images/lets-talk-bg.jpg';
 import { SmartLink } from '../lib/nav.jsx';
 import '../styles/faq.css';
 
-const { faq } = content;
-
-export default function Faq() {
+// data defaults to the general FAQ; the home page passes its own (content.home.faq)
+export default function Faq({ data: faq = content.faq }) {
   const root = useRef(null);
   const panels = useRef([]);
   const [open, setOpen] = useState(0);

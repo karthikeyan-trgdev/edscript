@@ -104,10 +104,10 @@
   pointer-events: none;
   background: linear-gradient(90deg,
     rgba(244, 251, 250, 0.98) 0%,
-    rgba(244, 251, 250, 0.94) 26%,
-    rgba(244, 251, 250, 0.72) 38%,
-    rgba(244, 251, 250, 0.3) 48%,
-    rgba(244, 251, 250, 0) 58%);
+    rgba(244, 251, 250, 0.95) 32%,
+    rgba(244, 251, 250, 0.75) 42%,
+    rgba(244, 251, 250, 0.3) 52%,
+    rgba(244, 251, 250, 0) 62%);
 }
 
 .hero__swooshes {
@@ -156,7 +156,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  max-width: min(760px, 48vw);
+  /* stays inside the white wash on the left, clear of the picture */
+  max-width: min(660px, 40vw);
   padding-left: clamp(0px, 1.4vw, 28px);
   will-change: transform, opacity;
 }
@@ -166,15 +167,31 @@
   flex-wrap: wrap;
   font-size: clamp(0.68rem, 0.6rem + 0.22vw, 0.84rem);
   font-weight: 800;
-  letter-spacing: 0.42em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--teal-700);
 }
+.hero__eyebrow { row-gap: 0.5em; line-height: 1.2; }
+.hero__eyebrow-word { display: inline-flex; white-space: nowrap; margin-right: 0.42em; }
 .hero__eyebrow-char { display: inline-block; }
+.hero__label {
+  align-self: flex-start;
+  width: fit-content;
+  margin-bottom: clamp(0.8rem, 1.8vh, 1.2rem);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: clamp(0.66rem, 0.6rem + 0.15vw, 0.76rem);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(180deg, #15a797, #0d7f76);
+  box-shadow: 0 10px 22px -12px rgba(13, 127, 118, 0.8);
+}
 
 .hero__title {
   margin-top: clamp(1rem, 2.6vh, 1.9rem);
-  font-size: clamp(2.3rem, min(4.4vw, 8.8vh), 5rem);
+  font-size: clamp(1.9rem, min(2.75vw, 6.4vh), 3.1rem);
   line-height: 1.02;
   font-weight: 800;
   letter-spacing: -0.042em;
@@ -276,7 +293,7 @@
 
 /* Tablets / small laptops: 2 × 2 feature grid */
 @media (max-width: 1100px) {
-  .hero__content { max-width: min(640px, 62vw); }
+  .hero__content { max-width: min(560px, 50vw); }
   .features__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.6rem; }
   .feature { padding-block: 0.8rem; }
   .feature:nth-child(3)::before { display: none; }
@@ -306,7 +323,9 @@
     width: 100%;
     padding: clamp(104px, 15vh, 140px) var(--gutter) 0;
   }
-  .hero__title { font-size: clamp(2.2rem, 7.4vw, 4.2rem); }
+  .hero__title { font-size: clamp(2.1rem, 6.8vw, 3.8rem); }
+  /* let the headline flow as one sentence on narrow screens instead of the fixed desktop line breaks */
+  .hero__line, .hero__line-inner { display: inline; }
   .hero__desc { max-width: 40ch; }
 
   .hero__media {
@@ -355,6 +374,6 @@
 /* Short landscape screens (phones turned sideways, small laptops) */
 @media (min-width: 861px) and (orientation: landscape) and (max-height: 720px) {
   .hero__inner { padding-top: 104px; }
-  .hero__title { font-size: clamp(2rem, min(4vw, 8.4vh), 3.8rem); }
+  .hero__title { font-size: clamp(1.8rem, min(2.6vw, 6vh), 2.9rem); }
   .features { padding-block: 0.8rem; }
 }

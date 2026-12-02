@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import heroFilm from '@assets/images/new-images/hero-bg.webp';
 import heroPodcast from '@assets/images/new-images/hero-bg-2.webp';
 import heroBrand from '@assets/images/new-images/hero-bg-3.webp';
@@ -40,6 +40,7 @@ export default function Hero({ ready }) {
 
       tl.fromTo('.hero__slide:first-child .hero__img', { scale: 1.22, filter: 'blur(10px) saturate(0.6)' }, { scale: 1, filter: 'blur(0px) saturate(1)', duration: 2.2, clearProps: 'filter' }, 0)
         .from('.hero__swoosh', { opacity: 0, x: 80, duration: 1.8, stagger: 0.15 }, 0.2)
+        .from('.hero__label', { opacity: 0, y: 14, duration: 0.8, ease: 'power3.out' }, 0.35)
         .from('.hero__eyebrow-char', { opacity: 0, y: 14, stagger: 0.025, duration: 0.7, ease: 'power3.out' }, 0.45)
         .from('.hero__line-inner', { yPercent: 118, rotate: 2.5, duration: 1.25, stagger: 0.12 }, 0.5)
         .from('.hero__desc', { opacity: 0, y: 26, duration: 1.1 }, 0.95)
@@ -257,23 +258,30 @@ export default function Hero({ ready }) {
 
       <div className="hero__inner container">
         <div className="hero__content">
+          {hero.label && <p className="hero__label">{hero.label}</p>}
           <p className="hero__eyebrow" aria-label={hero.eyebrow}>
-            {hero.eyebrow.split('').map((c, i) => (
-              <span className="hero__eyebrow-char" aria-hidden="true" key={i}>
-                {c === ' ' ? ' ' : c}
+            {/* letters animate in one by one; words never break across lines */}
+            {hero.eyebrow.split(' ').map((word, w) => (
+              <span className="hero__eyebrow-word" aria-hidden="true" key={w}>
+                {word.split('').map((c, i) => (
+                  <span className="hero__eyebrow-char" key={i}>{c}</span>
+                ))}
               </span>
             ))}
           </p>
 
           <h1 className="hero__title" id="hero-title">
-            {/* the accent word shares the last line: "Turn Creativity / into a Career." */}
+            {/* the accent words share the last line */}
             {hero.titleLines.map((line, i) => (
-              <span className="hero__line" key={line}>
-                <span className="hero__line-inner">
-                  {line}
-                  {i === hero.titleLines.length - 1 && <> <span className="hero__accent">{hero.titleAccent}</span></>}
+              <Fragment key={line}>
+                {i > 0 && ' '}
+                <span className="hero__line">
+                  <span className="hero__line-inner">
+                    {line}
+                    {i === hero.titleLines.length - 1 && <> <span className="hero__accent">{hero.titleAccent}</span></>}
+                  </span>
                 </span>
-              </span>
+              </Fragment>
             ))}
           </h1>
 
@@ -297,7 +305,7 @@ export default function Hero({ ready }) {
             >
               <span className="glass__fx" aria-hidden="true" />
               <span className="btn__play">
-                <Play size={14} strokeWidth={0} fill="currentColor" />
+                <ArrowDown size={14} strokeWidth={2.6} style={{ marginLeft: 0 }} />
               </span>
               <span>{hero.secondaryCta.label}</span>
             </a>
@@ -306,13 +314,13 @@ export default function Hero({ ready }) {
 
         <div className="features glass">
           <span className="glass__fx" aria-hidden="true" />
-          <ul className="features__list" aria-label="Why EDSCRIPT">
+          <ul className="features__list" aria-label="Not just another course. A career move.">
           {features.map((f) => (
             <li className="feature" key={f.title}>
               <FeatureIcon name={f.icon} className="feature__icon" />
               <div>
                 <h3 className="feature__title">{f.title}</h3>
-                <p className="feature__text">{f.text}</p>
+                {f.text && <p className="feature__text">{f.text}</p>}
               </div>
             </li>
           ))}

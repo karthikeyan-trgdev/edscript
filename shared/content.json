@@ -26,42 +26,41 @@
     }
   ],
   "hero": {
-    "eyebrow": "Career Accelerator Academy",
+    "label": "Career Accelerator Academy",
+    "eyebrow": "A different kind of career academy for a changing world",
     "titleLines": [
-      "Turn Creativity",
-      "into a"
+      "The script for education",
+      "has changed. It’s time",
+      "to write"
     ],
-    "titleAccent": "Career.",
-    "description": "Explore industry-focused programs designed to build practical skills, nurture creativity, and prepare you for the evolving world of work. Learn, create, and grow through hands-on experiences, real-world projects, and industry-relevant learning.",
+    "titleAccent": "what comes next.",
+    "description": "Build real skills. Work with AI. Create work worth showing. Prepare for careers in a world where creativity, technology and business are being redefined.",
     "primaryCta": {
-      "label": "Explore Programs",
+      "label": "Explore accelerators",
       "href": "#programs"
     },
     "secondaryCta": {
-      "label": "Watch Our Story",
-      "href": "#story"
+      "label": "How it works",
+      "href": "#way"
     }
   },
   "features": [
     {
+      "icon": "rocket",
+      "title": "Not just another course.",
+      "text": "A career move."
+    },
+    {
       "icon": "clapper",
-      "title": "Hands-on Learning",
-      "text": "Real projects, not just theory."
+      "title": "Learn the craft"
     },
     {
       "icon": "ai",
-      "title": "AI + Creative Craft",
-      "text": "Use AI as a creative accelerator."
+      "title": "Use AI"
     },
     {
       "icon": "layers",
-      "title": "Industry Mentors",
-      "text": "Learn from working professionals."
-    },
-    {
-      "icon": "rocket",
-      "title": "Portfolio Ready",
-      "text": "Build work that gets you noticed."
+      "title": "Show the work"
     }
   ],
   "about": {
@@ -216,6 +215,260 @@
         {
           "icon": "present",
           "text": "Professional presentation"
+        }
+      ]
+    }
+  },
+  "home": {
+    "method": {
+      "eyebrow": "The EDSCRIPT Method",
+      "title": [
+        {
+          "text": "Learn it."
+        },
+        {
+          "text": "Make it.",
+          "accent": true
+        },
+        {
+          "text": "Prove it."
+        }
+      ],
+      "lead": "Real skills. Real projects. Work worth showing.",
+      "pillars": [
+        {
+          "icon": "layers",
+          "title": "Learn",
+          "text": "Build the skills and tools of your craft."
+        },
+        {
+          "icon": "create",
+          "title": "Make",
+          "text": "Create meaningful work through practical briefs."
+        },
+        {
+          "icon": "present",
+          "title": "Prove",
+          "text": "Present a portfolio that demonstrates your ability."
+        }
+      ],
+      "stepsLabel": "Learner journey",
+      "steps": [
+        {
+          "icon": "compass",
+          "title": "Discover your direction"
+        },
+        {
+          "icon": "layers",
+          "title": "Build the skill stack"
+        },
+        {
+          "icon": "create",
+          "title": "Create real work"
+        },
+        {
+          "icon": "present",
+          "title": "Present your proof"
+        },
+        {
+          "icon": "rocket",
+          "title": "Move forward with a career action plan"
+        }
+      ],
+      "builtIn": {
+        "label": "Built into every accelerator",
+        "items": [
+          {
+            "icon": "sparkles",
+            "text": "AI fluency"
+          },
+          {
+            "icon": "bulb",
+            "text": "Creative thinking"
+          },
+          {
+            "icon": "users",
+            "text": "Collaboration"
+          },
+          {
+            "icon": "chart",
+            "text": "Commercial awareness"
+          },
+          {
+            "icon": "present",
+            "text": "Professional presentation"
+          }
+        ]
+      }
+    },
+    "coaches": {
+      "eyebrow": "People Who Practise the Craft",
+      "title": "Learn from people who",
+      "titleAccent": "do the work.",
+      "text": "EDSCRIPT is building a teaching team of working professionals, visiting specialists and portfolio reviewers. Coach names, qualifications and teaching commitments will be introduced after appointments are confirmed.",
+      "standardLabel": "Our coach standard",
+      "standards": [
+        {
+          "icon": "briefcase",
+          "title": "Professional practice",
+          "text": "Relevant experience and evidence of recent work."
+        },
+        {
+          "icon": "teach",
+          "title": "Practical teaching",
+          "text": "Real briefs, demonstrations and actionable feedback."
+        },
+        {
+          "icon": "portfolio",
+          "title": "Portfolio guidance",
+          "text": "Help learners turn skills into work they can present."
+        }
+      ]
+    },
+    "work": {
+      "eyebrow": "The Work You Could Create",
+      "title": "Stop collecting certificates.",
+      "titleAccent": "Start creating proof.",
+      "text": "This is the kind of work learners should be able to discuss, defend and show.",
+      "items": [
+        {
+          "image": "marketing",
+          "title": "Marketing campaign",
+          "text": "Strategy, creative direction and measurement."
+        },
+        {
+          "image": "film",
+          "title": "Short-film portfolio",
+          "text": "A story shaped from concept to screen."
+        },
+        {
+          "image": "ai",
+          "title": "Applied AI workflow",
+          "text": "A practical workplace solution prototype."
+        }
+      ],
+      "note": "Illustrative concepts, not actual EDSCRIPT learner work or confirmed completed projects."
+    },
+    "further": {
+      "eyebrow": "Built to Go Further",
+      "title": "A new script for",
+      "titleAccent": "career education.",
+      "text": "One academy. Many futures. Starting where creativity meets technology, EDSCRIPT brings practice-first learning to the skills and careers being reshaped by AI.",
+      "categories": [
+        {
+          "icon": "film",
+          "title": "Creative & Media",
+          "status": "Now open"
+        },
+        {
+          "icon": "chart",
+          "title": "Marketing & Growth",
+          "status": "Now open"
+        },
+        {
+          "icon": "cpu",
+          "title": "AI & Technology",
+          "status": "Planned"
+        },
+        {
+          "icon": "briefcase",
+          "title": "Business & Entrepreneurship",
+          "status": "Future"
+        },
+        {
+          "icon": "pen",
+          "title": "Design & Digital Products",
+          "status": "Future"
+        }
+      ]
+    },
+    "scholarships": {
+      "eyebrow": "The EDSCRIPT Scholarship Programme",
+      "title": "Talent deserves",
+      "titleAccent": "an opportunity.",
+      "text": "Merit- and need-based awards are proposed for eligible learners, subject to review and an approved scholarship budget.",
+      "tiers": [
+        {
+          "name": "Emerging Talent",
+          "pct": 10
+        },
+        {
+          "name": "Creative Excellence",
+          "pct": 15
+        },
+        {
+          "name": "Opportunity Scholarship",
+          "pct": 20
+        }
+      ],
+      "note": "Scholarships are not automatic discounts. Selection criteria, availability and award decisions require final approval."
+    },
+    "admissions": {
+      "eyebrow": "Admissions",
+      "title": "Make your",
+      "titleAccent": "next move.",
+      "text": "Explore a career direction, choose a program and start an admissions conversation.",
+      "steps": [
+        "Find your program",
+        "Discuss your goals",
+        "Review admission and scholarship criteria"
+      ],
+      "formTitle": "Start a conversation.",
+      "interestLabel": "I’m interested in",
+      "extraInterests": [
+        {
+          "value": "applied-ai",
+          "label": "Applied AI for Business"
+        },
+        {
+          "value": "not-sure",
+          "label": "Career guidance / Not sure yet"
+        }
+      ],
+      "goalsLabel": "Tell us about your goals (optional)",
+      "purposeLabel": "I would like to",
+      "purposes": [
+        "Discuss a program",
+        "Ask about scholarships",
+        "Request detailed curriculum",
+        "Join the Applied AI interest list"
+      ],
+      "submitLabel": "Send admissions enquiry",
+      "successTitle": "Enquiry sent!",
+      "successText": "Thanks for reaching out. Our admissions team will get back to you shortly."
+    },
+    "faq": {
+      "eyebrow": "Frequent Questions",
+      "titleLines": [
+        "Before you take",
+        "your next"
+      ],
+      "titleAccent": "step.",
+      "description": "Practical answers to the questions we hear most.",
+      "cta": {
+        "label": "Ask Us Anything",
+        "href": "/contact"
+      },
+      "items": [
+        {
+          "q": "Do I need prior experience?",
+          "a": "Entry requirements depend on the program. A discovery conversation can help establish your current experience and whether an accelerator is a suitable next step. Final entry criteria will be published before enrolment."
+        },
+        {
+          "q": "How are classes taught?",
+          "a": "The intended format combines small cohorts, coach-led sessions, practical briefs, feedback and portfolio work. Timetables, location allocation and specific delivery conditions will be confirmed for each intake."
+        },
+        {
+          "q": "Are scholarships guaranteed?",
+          "a": "No. Scholarships of up to 20% are proposed, subject to approved eligibility criteria, available budget and selection. They are not automatic discounts."
+        },
+        {
+          "q": "Are placements or internships guaranteed?",
+          "a": "No. EDSCRIPT focuses on practical capability, professional feedback and portfolio development. No placement or internship guarantee is offered."
+        },
+        {
+          "q": "What are the final fee and refund terms?",
+          "a": "The published fees are indicative. GST treatment, instalment options, refunds, commencement dates and final program terms must be confirmed before paid enrolments are accepted."
         }
       ]
     }

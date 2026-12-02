@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Home page sections: coaches, work, go further, scholarships, admissions
+   ========================================================================== */
+.hm-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(150deg, var(--teal-500), var(--teal-700));
+  box-shadow: 0 12px 24px -12px rgba(6, 59, 57, 0.7);
+}
+.hm-label {
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--teal-700);
+}
+.hm-note {
+  margin-top: clamp(1.2rem, 2vw, 1.6rem);
+  text-align: center;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ---- 03 coaches ---- */
+.hm-coach {
+  padding-block: clamp(64px, 10vh, 120px);
+  background: #fff;
+}
+.hm-coach__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.hm-coach__list { display: grid; gap: clamp(0.7rem, 1.2vw, 1rem); }
+.hm-coach__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: clamp(1.1rem, 1.8vw, 1.5rem);
+  border-radius: 22px;
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+.hm-coach__item .glass__fx::before { background: linear-gradient(140deg, #f4fbfa, rgba(238, 249, 248, 0.7)); }
+.hm-coach__item:hover { transform: translateX(6px); box-shadow: 0 30px 60px -34px rgba(6, 59, 57, 0.4); }
+.hm-coach__title { font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.hm-coach__text { margin-top: 0.2rem; font-size: 0.96rem; line-height: 1.5; color: var(--ink-2); }
+
+/* ---- 04 work ---- */
+.hm-work {
+  padding-block: clamp(64px, 10vh, 120px);
+  background: #f4fbfa;
+}
+.hm-work__grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.5rem);
+}
+.hm-work__card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 26px;
+  box-shadow: 0 30px 60px -36px rgba(6, 59, 57, 0.55);
+  isolation: isolate;
+}
+.hm-work__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 1.2s var(--ease-out);
+}
+.hm-work__card:hover img { transform: scale(1.06); }
+.hm-work__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 30, 30, 0) 35%, rgba(5, 30, 30, 0.6) 65%, rgba(5, 30, 30, 0.92) 100%);
+}
+.hm-work__body {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: clamp(1.3rem, 2.2vw, 2rem);
+  color: #fff;
+}
+.hm-work__num { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.2em; color: var(--teal-300); }
+.hm-work__title { margin-top: 0.4rem; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.75rem); font-weight: 800; letter-spacing: -0.03em; }
+.hm-work__text { margin-top: 0.35rem; font-size: 0.98rem; line-height: 1.5; color: rgba(255, 255, 255, 0.85); }
+
+/* ---- 05 go further ---- */
+.hm-further {
+  padding-block: clamp(64px, 10vh, 120px);
+  background: #fff;
+}
+.hm-further__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.hm-further__img {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  margin-top: clamp(0.5rem, 2vw, 1.5rem);
+  /* the picture is a cut-out: fade its cropped bottom edge into the section */
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, rgba(0, 0, 0, 0.6) 75%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 55%, rgba(0, 0, 0, 0.6) 75%, transparent 96%);
+}
+.hm-further__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.2vw, 1rem);
+}
+.hm-further__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: clamp(1.1rem, 1.8vw, 1.5rem);
+  border-radius: 22px;
+}
+.hm-further__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.hm-further__item .glass__fx::before { background: linear-gradient(140deg, #f4fbfa, rgba(238, 249, 248, 0.7)); }
+.hm-further__item:not(.is-live) .hm-icon { background: #dbe9e7; color: var(--teal-700); box-shadow: none; }
+.hm-further__title { font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.2rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.hm-further__status {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(10, 27, 31, 0.06);
+}
+.hm-further__item.is-live .hm-further__status { color: #fff; background: var(--teal-600); }
+
+/* ---- 06 scholarships ---- */
+.hm-sch {
+  padding-block: clamp(40px, 6vh, 80px);
+  background: #fff;
+}
+.hm-sch__panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.6rem, 4vw, 4rem);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  border-radius: 32px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(127, 214, 204, 0.28), transparent 45%),
+    linear-gradient(140deg, var(--teal-800), var(--teal-900));
+}
+.hm-sch__eyebrow { color: var(--teal-300); }
+.hm-sch__title { color: #fff; }
+.hm-sch__accent { color: var(--teal-300); }
+.hm-sch__text { margin-top: 0.9rem; font-size: clamp(0.98rem, 0.9rem + 0.25vw, 1.1rem); line-height: 1.65; color: rgba(255, 255, 255, 0.82); }
+.hm-sch__cta { margin-top: 1.6rem; }
+.hm-sch__tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+}
+.hm-sch__tier {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(6px);
+}
+.hm-sch__pct span { font-variant-numeric: tabular-nums; }
+.hm-sch__pct { font-size: clamp(2.2rem, 1.6rem + 2vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; }
+.hm-sch__name { font-size: 0.98rem; font-weight: 600; line-height: 1.35; color: rgba(255, 255, 255, 0.88); }
+.hm-sch__note { grid-column: 1 / -1; font-size: 0.88rem; font-style: italic; color: rgba(255, 255, 255, 0.7); }
+
+/* ---- 07 admissions ---- */
+.hm-adm {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(64px, 10vh, 120px);
+  background: #f4fbfa;
+}
+.hm-adm__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.hm-adm__steps { list-style: none; display: grid; gap: 0.9rem; margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+.hm-adm__step { display: flex; align-items: center; gap: 1rem; }
+.hm-adm__step-num { display: block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-700); }
+.hm-adm__step-title { display: block; font-size: clamp(1rem, 0.95rem + 0.2vw, 1.12rem); font-weight: 700; color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .hm-sch__panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) {
+  .hm-coach__grid,
+  .hm-further__grid,
+  .hm-adm__grid { grid-template-columns: 1fr; }
+  .hm-work__grid { grid-template-columns: 1fr 1fr; }
+  .hm-work__card:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 640px) {
+  .hm-work__grid,
+  .hm-further__list,
+  .hm-sch__tiers { grid-template-columns: 1fr; }
+  .hm-work__card,
+  .hm-work__card:last-child { aspect-ratio: 4 / 3; }
+  .hm-sch__tier { flex-direction: row; align-items: center; gap: 0.9rem; }
+  .hm-sch__pct { font-size: 2.2rem; }
+}
+
+/* ---- 02 method (Way, home page only): photo background under a white wash ---- */
+.way.way--home {
+  padding-top: clamp(64px, 10vh, 120px);
+  background:
+    linear-gradient(180deg, #f4fbfa 0%, rgba(244, 251, 250, 0.88) 14%, rgba(255, 255, 255, 0.82) 50%, rgba(244, 251, 250, 0.9) 86%, #f4fbfa 100%),
+    url('../../../assets/images/way-bg.webp') center / cover no-repeat;
+}
+
+/* ---- section seams: every home section fades to the same soft teal-white at its top and
+   bottom edge (Programs and FAQ already do), so the sections merge into one another ---- */
+.hm-coach,
+.hm-work,
+.hm-further,
+.hm-sch,
+.hm-adm {
+  background: linear-gradient(180deg, #f4fbfa 0%, #fff 22%, #fff 78%, #f4fbfa 100%);
+}
+
+/* ---- 04 work: photo background under a white wash, edges fade into the neighbouring sections ---- */
+.hm-work {
+  background:
+    linear-gradient(180deg, #f4fbfa 0%, rgba(244, 251, 250, 0.932) 14%, rgba(255, 255, 255, 0.911) 50%, rgba(244, 251, 250, 0.9) 86%, #f4fbfa 100%),
+    url('../../../assets/images/certificates-bg.webp') center / cover no-repeat;
+}
