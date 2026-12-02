@@ -527,7 +527,7 @@
     "notSure": "Not sure yet"
   },
   "footer": {
-    "tagline": "Learn the craft. Use AI.\nShow the work.",
+    "tagline": "EDSCRIPT · Career Accelerator Academy — Build the skills. Make the work. Accelerate your career.",
     "socials": [
       {
         "name": "Instagram",
@@ -554,32 +554,24 @@
       "title": "Quick Links",
       "items": [
         {
-          "label": "Home",
-          "href": "/"
-        },
-        {
-          "label": "About Us",
-          "href": "/about"
-        },
-        {
           "label": "Programs",
           "href": "/programs"
         },
         {
-          "label": "Career Paths",
-          "href": "/career-paths"
-        },
-        {
-          "label": "The Method",
+          "label": "Method",
           "href": "/#way"
         },
         {
-          "label": "Contact Us",
-          "href": "/contact"
+          "label": "Scholarships",
+          "href": "/#scholarships"
         },
         {
-          "label": "Apply Now",
-          "href": "/register"
+          "label": "Admissions",
+          "href": "/#admissions"
+        },
+        {
+          "label": "FAQs",
+          "href": "/#faq"
         }
       ]
     },
@@ -617,7 +609,7 @@
       "whatsappMessage": "Hi EDSCRIPT, I would like to know more about your programmes.",
       "mapQuery": "113, Link Rd, Anand Nagar, Oshiwara, Andheri West, Mumbai, Maharashtra 400102"
     },
-    "copyright": "EDSCRIPT. All Rights Reserved.",
+    "copyright": "EDSCRIPT · independent website concept",
     "legal": [
       {
         "label": "Privacy Policy",
