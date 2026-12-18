@@ -74,12 +74,15 @@ export default function Navbar({ ready }) {
   }, []);
   useEffect(() => {
     if (!ready) return;
+    let tl;
     const ctx = gsap.context(() => {
-      gsap.timeline({ delay: 0.35 })
+      tl = gsap.timeline({ delay: 0.35 })
         .to(navRef.current, { yPercent: 0, opacity: 1, duration: 1.2, ease: 'expo.out' })
         .from('.nav__link, .nav__cta, .nav__burger', { y: -14, opacity: 0, stagger: 0.06, duration: 0.7, ease: 'power3.out', clearProps: 'all' }, '<0.25');
     }, navRef);
-    return () => ctx.revert();
+    // safety net: never leave the bar hidden if the animation stalls
+    const safety = setTimeout(() => { if (tl && tl.progress() < 1) tl.progress(1); }, 3500);
+    return () => { clearTimeout(safety); ctx.revert(); };
   }, [ready]);
 
   // Mobile menu open / close

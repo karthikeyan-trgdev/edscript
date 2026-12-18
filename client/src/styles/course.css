@@ -726,3 +726,89 @@
   .ccar--media .ccar__more { margin-top: 1.4rem; }
 }
 @media (max-width: 480px) { .ccar__cards { --cols: 1; } }
+
+
+/* hero video: YouTube with its controls off and our own buttons on top */
+.chero__media--video { aspect-ratio: 16 / 10.5; }
+.chero__video {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* YouTube never sees the mouse, so it never shows its own overlay */
+  background: #062b2a;
+}
+.chero__video.is-shown iframe { opacity: 1; }
+.chero__video iframe.is-pending { opacity: 0 !important; }
+.chero__video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform: scale(1.4); /* keeps YouTube's channel name and logo outside the frame */
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+/* the whole frame is the play / pause button; its icon shows on hover and while paused */
+.chero__vplay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.chero__vplay-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(6, 43, 42, 0.55);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.3s, background 0.3s, scale 0.3s;
+}
+.chero__media--video:hover .chero__vplay-icon,
+.chero__vplay:focus-visible .chero__vplay-icon,
+.chero__vplay.is-paused .chero__vplay-icon { opacity: 1; }
+.chero__vplay:hover .chero__vplay-icon { background: var(--teal-600); scale: 1.06; }
+.chero__vplay:focus-visible { outline: none; }
+.chero__vplay:focus-visible .chero__vplay-icon { outline: 2px solid #fff; outline-offset: 3px; }
+/* sound + full screen, bottom right */
+.chero__vctrl {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+}
+.chero__vbtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(6, 43, 42, 0.5);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.chero__vbtn:hover { background: var(--teal-600); transform: translateY(-2px); }
+.chero__vbtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.chero__media--video:fullscreen { border-radius: 0; aspect-ratio: auto; }
+@media (hover: none) {
+  .chero__vplay-icon { opacity: 0.85; width: 60px; height: 60px; }
+}
+@media (max-width: 600px) {
+  .chero__media.chero__media--video { aspect-ratio: 16 / 10.5; }
+  .chero__vctrl { right: 14px; bottom: 14px; }
+  .chero__vbtn { width: 40px; height: 40px; }
+}

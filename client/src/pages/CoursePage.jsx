@@ -6,7 +6,7 @@ import {
   ArrowRight, ArrowUpRight, Award, BarChart3, Briefcase, CalendarDays, ChevronDown, ChevronRight,
   Clapperboard, Clock, FileText, Film, GraduationCap, Layers, LayoutTemplate, MapPin, Megaphone,
   MessageCircle, Mic, Palette, PenLine, Quote, Rocket, Scissors, ShieldCheck, Smartphone, Sparkles,
-  Building2, Store, Target, TrendingUp, Users, Video, Wrench, Wallet, Lightbulb, Search, Bot, Camera, Handshake,
+  Building2, Store, Target, TrendingUp, Users, Video, Wrench, Wallet, Lightbulb, Search, Bot, Camera, Handshake, Maximize, Pause, Play, Volume2, VolumeX,
 } from 'lucide-react';
 import content from '@shared/content.json';
 import CtaBanner from '../components/CtaBanner.jsx';
@@ -146,6 +146,87 @@ function Course({ course, program, index, ready }) {
   const root = useRef(null);
   const lenis = useLenisInstance();
   const [active, setActive] = useState('overview');
+
+  // hero video: YouTube with its own controls turned off, and our own play/pause, sound and
+  // full-screen buttons on top. Mounted just after the page intro so loading it can't hold the intro up.
+  const [videoOn, setVideoOn] = useState(false);
+  useEffect(() => {
+    if (!ready || !program.heroVideo) return undefined;
+    const t = setTimeout(() => setVideoOn(true), 1200);
+    return () => clearTimeout(t);
+  }, [ready, program.heroVideo]);
+  const wrapRef = useRef(null);
+  const [muted, setMuted] = useState(true);
+  const [paused, setPaused] = useState(false);
+  // players[0] is the one on screen; players[1], if any, is a sound-enabled copy loading behind it
+  const [players, setPlayers] = useState([{ id: 0, mute: 1, start: 0 }]);
+  const playersRef = useRef(players);
+  playersRef.current = players;
+  const frames = useRef({});
+  const info = useRef({}); // latest state YouTube reported for the player on screen
+  // YouTube shows its own buttons for the first seconds of playback; keep the player faded out until then
+  const [shown, setShown] = useState(false);
+  const ytCommand = (func, args = [], id = playersRef.current[0].id) => {
+    frames.current[id]?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+  };
+  useEffect(() => {
+    if (!videoOn) return undefined;
+    const onMsg = (e) => {
+      const [active, pending] = playersRef.current;
+      const id = [active, pending].find((p) => p && frames.current[p.id]?.contentWindow === e.source)?.id;
+      if (id === undefined) return;
+      let d;
+      try { d = JSON.parse(e.data); } catch { return; }
+      const playing = d?.event === 'onReady' || (d?.event === 'infoDelivery' && d.info?.playerState === 1);
+      if (playing) ytCommand('unloadModule', ['captions'], id);
+      if (id === active.id) {
+        if (d?.event === 'infoDelivery') {
+          Object.assign(info.current, d.info);
+          if (typeof d.info.currentTime === 'number' && d.info.currentTime >= 3.5) setShown(true);
+        }
+      } else if (d?.event === 'infoDelivery' && d.info?.playerState === 1) {
+        // the sound-enabled copy is playing: swap it in, no blackout
+        ytCommand('unMute', [], id);
+        ytCommand('setVolume', [100], id);
+        info.current = { muted: false, playerState: 1 };
+        setPlayers([pending]);
+      }
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, [videoOn]);
+  const toggleSound = () => {
+    if (!muted) {
+      ytCommand('mute');
+      setMuted(true);
+      return;
+    }
+    // try the instant way first: unmute the player that is already running
+    ytCommand('unMute');
+    ytCommand('setVolume', [100]);
+    ytCommand('playVideo');
+    setMuted(false);
+    setPaused(false);
+    info.current.muted = undefined;
+    const from = info.current.currentTime || 0;
+    setTimeout(() => {
+      const { muted: m, playerState } = info.current;
+      if (m === false && playerState === 1) return; // it worked
+      // the browser blocked it: load a sound-enabled copy behind the current one and swap when it plays
+      const t = Math.floor(info.current.currentTime || from);
+      setPlayers((ps) => (ps.length > 1 ? ps : [ps[0], { id: ps[0].id + 1, mute: 0, start: t + 1 }]));
+    }, 700);
+  };
+  const togglePlay = () => {
+    ytCommand(paused ? 'playVideo' : 'pauseVideo');
+    setPaused(!paused);
+  };
+  const fullScreen = () => {
+    const el = wrapRef.current;
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else (el?.requestFullscreen || el?.webkitRequestFullscreen)?.call(el);
+  };
+
   const d = course.details;
   const ProgramIcon = programIcons[program.icon] || Video;
   const num = String(index + 1).padStart(2, '0');
@@ -184,18 +265,28 @@ function Course({ course, program, index, ready }) {
         // hero intro, once the preloader has opened
         gsap.set('.chero__line-inner', { yPercent: 115, rotate: 2 });
         gsap.set('.chero__fade', { y: 24, opacity: 0 });
-        gsap.set('.chero__media', { clipPath: 'inset(12% 10% 12% 10% round 32px)' });
-        gsap.set('.chero__media img', { scale: 1.25 });
+        // the video frame only fades in: animating a clip-path over a playing YouTube player is heavy
+        if (program.heroVideo) gsap.set('.chero__media', { opacity: 0 });
+        else {
+          gsap.set('.chero__media', { clipPath: 'inset(12% 10% 12% 10% round 32px)' });
+          gsap.set('.chero__media img', { scale: 1.25 });
+        }
         if (ready) {
-          gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 })
-            .to('.chero__media', { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.6, clearProps: 'clipPath' }, 0)
-            .to('.chero__media img', { scale: 1.08, duration: 2 }, 0)
-            .to('.chero__line-inner', { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.12 }, 0.2)
+          const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 });
+          if (program.heroVideo) tl.to('.chero__media', { opacity: 1, duration: 1, ease: 'power2.out', clearProps: 'opacity' }, 0);
+          else {
+            tl.to('.chero__media', { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.6, clearProps: 'clipPath' }, 0)
+              .to('.chero__media img', { scale: 1.08, duration: 2 }, 0);
+          }
+          tl.to('.chero__line-inner', { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.12 }, 0.2)
             .to('.chero__fade', { y: 0, opacity: 1, duration: 1, stagger: 0.07, clearProps: 'transform' }, 0.4);
+          // safety net: if the animation hasn't finished (a stalled frame loop), show everything anyway
+          const safety = setTimeout(() => { if (tl.progress() < 1) tl.progress(1); }, 3200);
+          return () => clearTimeout(safety);
         }
 
         // hero image drifts as you scroll away
-        gsap.fromTo('.chero__media img', { yPercent: 0 }, {
+        if (!program.heroVideo) gsap.fromTo('.chero__media img', { yPercent: 0 }, {
           yPercent: 8,
           ease: 'none',
           scrollTrigger: { trigger: '.chero', start: 'top top', end: 'bottom top', scrub: true },
@@ -304,20 +395,51 @@ function Course({ course, program, index, ready }) {
             </ul>
           </div>
 
-          <figure className="chero__media">
-            <img src={cardImage(program)} alt="" width="2000" height="1116" decoding="async" />
-            <span className="chero__shade" aria-hidden="true" />
-            <span className="chero__corner chero__corner--tl" aria-hidden="true" />
-            <span className="chero__corner chero__corner--tr" aria-hidden="true" />
-            <span className="chero__corner chero__corner--bl" aria-hidden="true" />
-            <span className="chero__corner chero__corner--br" aria-hidden="true" />
-            {program.slug === 'ai-filmmaking' && <span className="chero__rec" aria-hidden="true"><i /> REC</span>}
-            <figcaption className="chero__badge glass">
-              <span className="glass__fx" aria-hidden="true" />
-              <span className="chero__badge-icon" aria-hidden="true"><ProgramIcon size={22} strokeWidth={1.9} /></span>
-              <span><small>The EDSCRIPT rule</small>{rule}</span>
-            </figcaption>
-          </figure>
+          {program.heroVideo ? (
+            <figure className="chero__media chero__media--video" ref={wrapRef}>
+              {videoOn && (
+                <span className={`chero__video ${shown ? 'is-shown' : ''}`} aria-hidden="true">
+                  {players.map((p, k) => (
+                    <iframe
+                      key={p.id}
+                      className={k ? 'is-pending' : ''}
+                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                      src={`https://www.youtube-nocookie.com/embed/${program.heroVideo}?autoplay=1&mute=${p.mute}&start=${p.start}&loop=1&playlist=${program.heroVideo}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&enablejsapi=1`}
+                      ref={(el) => { if (el) frames.current[p.id] = el; else delete frames.current[p.id]; }}
+                      onLoad={(e) => e.currentTarget.contentWindow?.postMessage(JSON.stringify({ event: 'listening' }), '*')}
+                      title={`${program.title} video`}
+                      tabIndex={-1}
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  ))}
+                </span>
+              )}
+              {/* clicking anywhere on the video plays / pauses it */}
+              <button type="button" className={`chero__vplay ${paused ? 'is-paused' : ''}`} onClick={togglePlay} aria-label={paused ? 'Play video' : 'Pause video'}>
+                <span className="chero__vplay-icon">
+                  {paused ? <Play size={30} strokeWidth={2} fill="currentColor" /> : <Pause size={30} strokeWidth={2} fill="currentColor" />}
+                </span>
+              </button>
+              <span className="chero__vctrl">
+                <button type="button" className="chero__vbtn" onClick={toggleSound} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Sound on' : 'Sound off'}>
+                  {muted ? <VolumeX size={18} strokeWidth={2} /> : <Volume2 size={18} strokeWidth={2} />}
+                </button>
+                <button type="button" className="chero__vbtn" onClick={fullScreen} aria-label="Full screen" title="Full screen">
+                  <Maximize size={18} strokeWidth={2} />
+                </button>
+              </span>
+            </figure>
+          ) : (
+            <figure className="chero__media">
+              <img src={cardImage(program)} alt="" width="2000" height="1116" decoding="async" />
+              <span className="chero__shade" aria-hidden="true" />
+              <span className="chero__corner chero__corner--tl" aria-hidden="true" />
+              <span className="chero__corner chero__corner--tr" aria-hidden="true" />
+              <span className="chero__corner chero__corner--bl" aria-hidden="true" />
+              <span className="chero__corner chero__corner--br" aria-hidden="true" />
+              {program.slug === 'ai-filmmaking' && <span className="chero__rec" aria-hidden="true"><i /> REC</span>}
+            </figure>
+          )}
         </div>
       </section>
 

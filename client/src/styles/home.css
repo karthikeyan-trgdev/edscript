@@ -154,6 +154,7 @@
   padding-block: clamp(40px, 6vh, 80px);
   background: #fff;
 }
+
 .hm-sch__panel {
   position: relative;
   overflow: hidden;
@@ -168,6 +169,7 @@
     radial-gradient(circle at 85% 10%, rgba(127, 214, 204, 0.28), transparent 45%),
     linear-gradient(140deg, var(--teal-800), var(--teal-900));
 }
+
 .hm-sch__eyebrow { color: var(--teal-300); }
 .hm-sch__title { color: #fff; }
 .hm-sch__accent { color: var(--teal-300); }
@@ -178,6 +180,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.6rem, 1.2vw, 1rem);
 }
+
 .hm-sch__tier {
   display: flex;
   flex-direction: column;
@@ -188,24 +191,28 @@
   background: rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(6px);
 }
+
 .hm-sch__pct span { font-variant-numeric: tabular-nums; }
 .hm-sch__pct { font-size: clamp(2.2rem, 1.6rem + 2vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; }
 .hm-sch__name { font-size: 0.98rem; font-weight: 600; line-height: 1.35; color: rgba(255, 255, 255, 0.88); }
 .hm-sch__note { grid-column: 1 / -1; font-size: 0.88rem; font-style: italic; color: rgba(255, 255, 255, 0.7); }
 
 /* ---- 07 admissions ---- */
+
 .hm-adm {
   position: relative;
   overflow: hidden;
   padding-block: clamp(64px, 10vh, 120px);
   background: #f4fbfa;
 }
+
 .hm-adm__grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
 }
+
 .hm-adm__steps { list-style: none; display: grid; gap: 0.9rem; margin-top: clamp(1.6rem, 3vw, 2.4rem); }
 .hm-adm__step { display: flex; align-items: center; gap: 1rem; }
 .hm-adm__step-num { display: block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-700); }
@@ -214,6 +221,7 @@
 @media (max-width: 1100px) {
   .hm-sch__panel { grid-template-columns: 1fr; }
 }
+
 @media (max-width: 960px) {
   .hm-coach__grid,
   .hm-further__grid,
@@ -221,6 +229,7 @@
   .hm-work__grid { grid-template-columns: 1fr 1fr; }
   .hm-work__card:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 }
+
 @media (max-width: 640px) {
   .hm-work__grid,
   .hm-further__list,
@@ -232,6 +241,7 @@
 }
 
 /* ---- 02 method (Way, home page only): photo background under a white wash ---- */
+
 .way.way--home {
   padding-top: clamp(64px, 10vh, 120px);
   background:
@@ -241,6 +251,7 @@
 
 /* ---- section seams: every home section fades to the same soft teal-white at its top and
    bottom edge (Programs and FAQ already do), so the sections merge into one another ---- */
+
 .hm-coach,
 .hm-work,
 .hm-further,
@@ -250,6 +261,7 @@
 }
 
 /* ---- 04 work: photo background under a white wash, edges fade into the neighbouring sections ---- */
+
 .hm-work {
   background:
     linear-gradient(180deg, #f4fbfa 0%, rgba(244, 251, 250, 0.932) 14%, rgba(255, 255, 255, 0.911) 50%, rgba(244, 251, 250, 0.9) 86%, #f4fbfa 100%),
