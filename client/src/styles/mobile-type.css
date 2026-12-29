@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Mobile typography floor (phones, <= 600px)
+   - labels / eyebrows / small UI text: at least 14px
+   - body copy: at least 16px
+   - long all-caps lines: tighter letter-spacing so they stay readable
+   ":root:root" lifts specificity above the per-page styles (which load later)
+   without needing !important.
+   ========================================================================== */
+@media (max-width: 600px) {
+  /* ---- all-caps labels & eyebrows: 14px, tighter tracking ---- */
+  :root:root .eyebrow,
+  :root:root .hero__label,
+  :root:root .hero__eyebrow,
+  :root:root .way__steps-label,
+  :root:root .way__num,
+  :root:root .way__built-label,
+  :root:root .hm-label,
+  :root:root .hm-further__status,
+  :root:root .hm-adm__step-num,
+  :root:root .vm__label,
+  :root:root .prog__label,
+  :root:root .prog__outcome strong,
+  :root:root .cdet__row dt,
+  :root:root .cdet__cta-label,
+  :root:root .cpath__group-title,
+  :root:root .cpath__routes-label,
+  :root:root .cpair__opens,
+  :root:root .cinfo__label,
+  :root:root .cfind__pin-text small,
+  :root:root .phero__hud,
+  :root:root .chero__stat small,
+  :root:root .chero small,
+  :root:root .cover__label,
+  :root:root .cmod__label,
+  :root:root .ccreate__label {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+  /* the long red eyebrows ("CAREER ACCELERATOR ACADEMY" etc.) */
+  :root:root .eyebrow,
+  :root:root .hero__label,
+  :root:root .hero__eyebrow { letter-spacing: 0.12em; }
+  :root:root .hero__eyebrow-word { margin-right: 0.32em; }
+
+  /* ---- small non-caps UI text: 14px ---- */
+  :root:root .feature__text,
+  :root:root .field__label,
+  :root:root .phero__crumbs,
+  :root:root .phero__crumbs a,
+  :root:root .phero__crumbs span,
+  :root:root .chero__crumbs,
+  :root:root .chero__crumbs a,
+  :root:root .chero__crumbs span,
+  :root:root .pindex__chip,
+  :root:root .cpindex__chip,
+  :root:root .cpair__chip,
+  :root:root .cfind__pin-go,
+  :root:root .cfind__link-text small,
+  :root:root .cmore__meta,
+  :root:root .cdet__cta-note,
+  :root:root .sfab__tip,
+  :root:root .hm-note,
+  :root:root .hm-sch__note,
+  :root:root .pfees__note {
+    font-size: 14px;
+  }
+
+  /* numbered markers ("01", "02"...) */
+  :root:root .hm-work__num,
+  :root:root .about__why-num,
+  :root:root .cover__step-num,
+  :root:root .cmod__dot,
+  :root:root .ccreate__num,
+  :root:root .crole__no {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---- body copy: 16px ---- */
+  :root:root .hero__desc,
+  :root:root .programs__desc,
+  :root:root .sec-sub,
+  :root:root .hm-sch__text,
+  :root:root .faq__a,
+  :root:root .faq__desc,
+  :root:root .about__text,
+  :root:root .about__why-card span,
+  :root:root .principle__text,
+  :root:root .vm__card li span,
+  :root:root .cta-band__text,
+  :root:root .prog__summary,
+  :root:root .prog__learn li,
+  :root:root .cmod__text,
+  :root:root .cdet__cta-text,
+  :root:root .cfaq__a,
+  :root:root .croute__text,
+  :root:root .cfind__social-text,
+  :root:root .contact__desc,
+  :root:root .footer__tagline,
+  :root:root .register p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* course page: "THE EDSCRIPT RULE", curriculum stat labels */
+  :root:root .cover__rule strong,
+  :root:root .ccur__stats span {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+
+  /* apply page side panel */
+  :root:root .reg__next li > span,
+  :root:root .reg__next strong,
+  :root:root .reg__help,
+  :root:root .reg__note,
+  :root:root .choice__title,
+  :root:root .choice__hint { font-size: 14px; }
+  :root:root .reg__next p,
+  :root:root .check { font-size: 16px; line-height: 1.55; }
+
+  /* preloader film HUD: decorative corner text stays small but legible */
+  :root:root .pl__hud-item { font-size: 12px; letter-spacing: 0.08em; }
+  :root:root .pl__meter-label,
+  :root:root .pl__pct { font-size: 14px; letter-spacing: 0.1em; }
+
+  /* ---- form fields: 16px input text (also stops iOS zooming in on focus),
+     raised labels at 14px, so the field is a little taller ---- */
+  :root:root .field__input { height: 62px; padding: 1.75rem 1rem 0.5rem; font-size: 16px; }
+  :root:root .field--area .field__input { height: auto; padding-top: 2rem; }
+  :root:root .field__label { top: 31px; font-size: 16px; }
+  :root:root .field--area .field__label { top: 1.1rem; }
+  :root:root .field__input:focus + .field__label,
+  :root:root .field__input:not(:placeholder-shown) + .field__label,
+  :root:root .field--select .field__label { top: 0.5rem; font-size: 14px; letter-spacing: 0; }
+  :root:root .field__error { font-size: 14px; }
+}

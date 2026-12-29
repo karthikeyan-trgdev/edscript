@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Video, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Send, Video, X } from 'lucide-react';
 import content from '@shared/content.json';
 import logo from '@assets/images/logo/ed-script-logo.png';
 import { useLocation } from 'react-router-dom';
@@ -78,7 +78,7 @@ export default function Navbar({ ready }) {
     const ctx = gsap.context(() => {
       tl = gsap.timeline({ delay: 0.35 })
         .to(navRef.current, { yPercent: 0, opacity: 1, duration: 1.2, ease: 'expo.out' })
-        .from('.nav__link, .nav__cta, .nav__burger', { y: -14, opacity: 0, stagger: 0.06, duration: 0.7, ease: 'power3.out', clearProps: 'all' }, '<0.25');
+        .from('.nav__link, .nav__cta, .nav__apply, .nav__burger', { y: -14, opacity: 0, stagger: 0.06, duration: 0.7, ease: 'power3.out', clearProps: 'all' }, '<0.25');
     }, navRef);
     // safety net: never leave the bar hidden if the animation stalls
     const safety = setTimeout(() => { if (tl && tl.progress() < 1) tl.progress(1); }, 3500);
@@ -221,6 +221,10 @@ export default function Navbar({ ready }) {
             <a href="/register" className="nav__cta btn btn--primary" onClick={(e) => nav(e, '/register')}>
               <span>Apply Now</span>
               <ArrowUpRight className="btn__arrow" size={20} strokeWidth={2.4} />
+            </a>
+            {/* phones only: compact Apply Now icon (paper plane) beside the menu button */}
+            <a href="/register" className="nav__apply" aria-label="Apply Now" onClick={(e) => nav(e, '/register')}>
+              <Send size={20} strokeWidth={2.2} aria-hidden="true" />
             </a>
             <button
               type="button"

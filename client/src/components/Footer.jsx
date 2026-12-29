@@ -5,10 +5,12 @@ import content from '@shared/content.json';
 import footerBg from '@assets/images/footer-bg.webp';
 import logoLight from '@assets/images/logo/ed-script-logo-light.png';
 import { useGo } from '../lib/nav.jsx';
+import { MAP_OPEN } from '../lib/location.js';
 import { SOCIAL_ICONS } from './SocialIcons.jsx';
 import '../styles/footer.css';
 
 const { brand, footer } = content;
+const LEGAL = (footer.legal || []).filter((l) => l.href && l.href !== '#');
 
 export default function Footer() {
   const go = useGo();
@@ -80,7 +82,9 @@ export default function Footer() {
               </li>
               <li>
                 <MapPin size={22} strokeWidth={1.7} aria-hidden="true" />
-                <span>{contact.location}</span>
+                <a href={MAP_OPEN} target="_blank" rel="noopener noreferrer" aria-label={`Get directions: ${contact.location}`}>
+                  {contact.location}
+                </a>
               </li>
             </ul>
           </div>
@@ -88,11 +92,14 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p>© {new Date().getFullYear()} {footer.copyright}</p>
-          <ul className="footer__legal">
-            {footer.legal.map((l) => (
-              <li key={l.label}><a href={l.href}>{l.label}</a></li>
-            ))}
-          </ul>
+          {/* legal links show only once they point to a real page (href other than '#') */}
+          {LEGAL.length > 0 && (
+            <ul className="footer__legal">
+              {LEGAL.map((l) => (
+                <li key={l.label}><a href={l.href} onClick={(e) => go(e, l.href)}>{l.label}</a></li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </footer>

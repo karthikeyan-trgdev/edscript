@@ -7,16 +7,16 @@ import Admissions from '../components/Admissions.jsx';
 import Faq from '../components/Faq.jsx';
 import { SOCIAL_ICONS, whatsappHref } from '../components/SocialIcons.jsx';
 import usePageTitle from '../hooks/usePageTitle.js';
+import { MAP_EMBED, MAP_OPEN } from '../lib/location.js';
 import '../styles/contact-page.css';
 
 const page = content.pages.contact;
 const info = content.footer.contact;
 const { socials } = content.footer;
 
-// keyless Google Maps embed; change footer.contact.mapQuery in content.json to move the pin
-const mapQuery = info.mapQuery || info.location;
-const MAP_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;
-const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+// keyless Google Maps embed; set footer.contact.mapCoords / mapQuery in content.json to move the pin
+const MAP_SRC = MAP_EMBED;
+const MAP_LINK = MAP_OPEN;
 
 const WhatsAppIcon = () => SOCIAL_ICONS.WhatsApp;
 
@@ -24,7 +24,7 @@ const CARDS = [
   { icon: Mail, label: 'Email us', value: info.email, href: `mailto:${info.email}`, action: 'Write to us' },
   { icon: Phone, label: 'Call us', value: info.phone, href: `tel:${info.phone.replace(/\s/g, '')}`, action: 'Call now' },
   { icon: WhatsAppIcon, label: 'WhatsApp', value: info.whatsapp, href: whatsappHref(), action: 'Chat now', external: true, wa: true },
-  { icon: MapPin, label: 'Visit us', value: info.location, href: MAP_LINK, action: 'Get directions', external: true },
+  { icon: MapPin, label: 'Visit us', value: info.location, href: MAP_OPEN, action: 'Get directions', external: true },
 ];
 
 export default function ContactPage({ ready }) {
@@ -69,7 +69,7 @@ export default function ContactPage({ ready }) {
               title={`Map: ${info.location}`}
               src={MAP_SRC}
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
             <div className="cfind__pin glass">

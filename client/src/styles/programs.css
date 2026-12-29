@@ -68,18 +68,76 @@
   color: var(--ink-2);
 }
 
-/* ---- grid ---- */
-.programs__grid {
-  display: grid;
-  /* 6 tracks, each card spans 2 → 3 per row; a short last row is centred instead of leaving a gap */
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(1rem, 1.8vw, 1.75rem);
-  perspective: 1200px;
+/* ---- slider: 3 cards in view (2 on tablets, 1 on phones), stops at both ends ---- */
+.programs__slider { --gap: clamp(1rem, 1.8vw, 1.75rem); }
+/* No overflow:hidden here: a clipping box breaks the cards' glass blur (shows as a pale panel).
+   Cards outside the window fade out instead, and the section clips sideways overflow. */
+.programs { overflow-x: clip; }
+.programs__viewport {
+  touch-action: pan-y; /* vertical page scroll stays native; horizontal swipes go to the slider */
+  user-select: none;
 }
-.programs__grid > * { grid-column: span 2; }
-@media (min-width: 1025px) {
-  .programs__grid > :nth-child(3n + 1):nth-last-child(2) { grid-column: 2 / span 2; }
-  .programs__grid > :nth-child(3n + 1):last-child { grid-column: 3 / span 2; }
+.programs__track {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1200px;
+  /* one step = one card width + one gap; 100% = the visible width */
+  transform: translate3d(calc(var(--pos) * -1 * ((100% - (var(--pv) - 1) * var(--gap)) / var(--pv) + var(--gap))), 0, 0);
+  transition: transform var(--speed, 750ms) cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+.programs__track > .program {
+  flex: 0 0 calc((100% - (var(--pv) - 1) * var(--gap)) / var(--pv));
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s 0.6s;
+}
+.programs__track > .program.is-shown { opacity: 1; visibility: visible; transition: opacity 0.6s ease 0.1s, visibility 0s; }
+
+/* arrows + dots */
+.programs__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.9rem, 2vw, 1.4rem);
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+.programs__nav {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(13, 107, 101, 0.18);
+  border-radius: 50%;
+  color: var(--teal-700);
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -14px rgba(6, 59, 57, 0.45);
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--ease-out);
+}
+.programs__nav:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+.programs__nav:not(:disabled):hover { color: #fff; border-color: transparent; background: linear-gradient(180deg, #15a797 0%, #0d7f76 100%); }
+.programs__nav:not(:disabled):active { transform: scale(0.93); }
+.programs__nav:focus-visible { outline: 3px solid #25d3c4; outline-offset: 3px; }
+.programs__dots { display: flex; align-items: center; gap: 8px; }
+.programs__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(13, 107, 101, 0.22);
+  cursor: pointer;
+  transition: width 0.45s var(--ease-out), background 0.3s;
+}
+.programs__dot.is-active { width: 28px; background: var(--teal-600, #0d7f76); }
+.programs__dot:focus-visible { outline: 2px solid #25d3c4; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .programs__track { transition-duration: 0.01s; }
 }
 
 .program__card {
@@ -180,17 +238,13 @@
 .program__card:focus-visible { outline-offset: 4px; border-radius: 24px; }
 
 /* ---- responsive ---- */
-@media (max-width: 1024px) {
-  .programs__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (min-width: 601px) and (max-width: 1024px) {
-  .programs__grid > :nth-child(odd):last-child { grid-column: 2 / span 2; }
-}
 @media (max-width: 760px) {
   .programs__head { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 600px) {
-  .programs__grid { grid-template-columns: 1fr; }
-  .programs__grid > * { grid-column: auto; }
   .program__card { border-radius: 22px; }
+  .programs__nav { width: 44px; height: 44px; }
 }
+/* bigger invisible tap area for the small dots (phones) */
+.programs__dot { position: relative; }
+.programs__dot::before { content: ''; position: absolute; inset: -14px -4px; }

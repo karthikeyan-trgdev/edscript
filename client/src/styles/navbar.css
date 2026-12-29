@@ -199,6 +199,22 @@
 .nav__burger:hover { background: rgba(255, 255, 255, 0.85); }
 .nav__burger:active { transform: scale(0.94); }
 
+/* compact Apply Now icon (phones only, see the 560px rule) */
+.nav__apply {
+  display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(150deg, #1fa59b, #0f7c74 55%, #0b4f4b);
+  box-shadow: 0 8px 18px -8px rgba(11, 79, 75, 0.75);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+}
+.nav__apply svg { translate: -1px 1px; } /* optical centre for the plane */
+.nav__apply:active { transform: scale(0.94); }
+.nav__apply:focus-visible { outline: 3px solid #25d3c4; outline-offset: 3px; }
+
 /* ---- mobile menu ---- */
 .nav__menu {
   display: none;
@@ -272,5 +288,14 @@
 @media (max-width: 560px) {
   .nav__bar { padding-left: 1.1rem; padding-right: 0.45rem; }
   .nav .nav__cta { display: none; }
+  .nav__apply { display: grid; }
   .nav__menu-cta { display: block; }
+}
+/* very small phones: keep logo + Apply + menu on one row */
+@media (max-width: 380px) {
+  .nav__bar { padding-left: 0.85rem; }
+  .nav .nav__logo, .nav.is-scrolled .nav__logo { height: 30px; }
+  .nav__actions { gap: 0.35rem; }
+  .nav__apply { width: 42px; height: 42px; }
+  .nav__burger { width: 42px; height: 42px; }
 }

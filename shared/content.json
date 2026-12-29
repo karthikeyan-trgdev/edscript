@@ -608,12 +608,15 @@
       "title": "Get in Touch",
       "email": "info@edscriptacademy.com",
       "phone": "+91 75500 85000",
-      "location": "1st Floor, 113, Link Rd, Anand Nagar, Oshiwara, Andheri West, Mumbai, Maharashtra 400102",
+      "location": "1st Floor, Unit 110C, Off New Link Rd, Anand Nagar, Oshiwara, Andheri West, Mumbai, Maharashtra 400102",
       "whatsapp": "+91 75500 85000",
       "whatsappMessage": "Hi EDSCRIPT, I would like to know more about your programmes.",
-      "mapQuery": "113, Link Rd, Anand Nagar, Oshiwara, Andheri West, Mumbai, Maharashtra 400102"
+      "mapQuery": "Anand Nagar, Oshiwara, Andheri West, Mumbai, Maharashtra 400102",
+      "mapCoords": "19.1501676,72.8360142",
+      "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4637.673533104701!2d72.8360142!3d19.150167599999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b63883519d5f%3A0x3acc1284b3c0ddc4!2s1st%20Floor%2C%20110%2C%20Link%20Rd%2C%20Anand%20Nagar%2C%20Oshiwara%2C%20Jogeshwari%20West%2C%20Mumbai%2C%20Maharashtra%20400102!5e1!3m2!1sen!2sin!4v1798452241679!5m2!1sen!2sin",
+      "mapLink": "https://www.google.com/maps?q=1st+Floor,+110,+Link+Rd,+Anand+Nagar,+Oshiwara,+Jogeshwari+West,+Mumbai,+Maharashtra+400102,+India&ftid=0x3be7b63883519d5f:0x3acc1284b3c0ddc4&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF"
     },
-    "copyright": "EDSCRIPT · independent website concept",
+    "copyright": "EDSCRIPT Career Accelerator Academy. All rights reserved.",
     "legal": [
       {
         "label": "Privacy Policy",

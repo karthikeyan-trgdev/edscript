@@ -3,7 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { LenisContext, useLenis } from './hooks/useLenis.js';
+import { LenisContext, useLenis, useLenisInstance } from './hooks/useLenis.js';
 import { NAV_OFFSET } from './lib/nav.jsx';
 import LiquidGlassFilter from './components/LiquidGlassFilter.jsx';
 import Preloader from './components/Preloader.jsx';
@@ -24,7 +24,10 @@ if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
 }
 
 /** On every page change: jump to the top (or to the #hash), then re-measure GSAP + AOS. */
-function RouteEffects({ lenis, preloading }) {
+function RouteEffects({ preloading }) {
+  // read Lenis from context, never as a prop: React dev profiling walks props and would reach
+  // the map / YouTube iframes through lenis.options.wrapper (window) and crash
+  const lenis = useLenisInstance();
   const { pathname, hash } = useLocation();
 
   // jump to the top before the new page paints
@@ -95,7 +98,7 @@ export default function App() {
     <LenisContext.Provider value={lenis}>
       <LiquidGlassFilter />
       {preloading && <Preloader onReveal={handleReveal} onDone={handleDone} />}
-      <RouteEffects lenis={lenis} preloading={preloading} />
+      <RouteEffects preloading={preloading} />
       <Navbar ready={revealed} />
       {/* keyed by path so each page plays its entrance */}
       <main className="page" key={pathname}>

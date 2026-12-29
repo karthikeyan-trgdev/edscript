@@ -1,69 +1,147 @@
 /* ==========================================================================
-   Floating WhatsApp button
+   Floating support button: tap -> WhatsApp + Call open above it
    ========================================================================== */
-.wa-float {
+.sfab {
+  --sfab: 46px;
   position: fixed;
   z-index: 90; /* under the header (100) so the mobile menu covers it */
-  right: clamp(16px, 2vw, 28px);
-  bottom: clamp(16px, 2.4vw, 28px);
+  right: 12px; /* tucked into the corner so it covers less text */
+  bottom: 12px;
   display: flex;
-  align-items: center;
-  flex-direction: row-reverse;
-  height: 60px;
-  border-radius: 999px;
-  color: #fff;
-  background: linear-gradient(150deg, #2fe07a, #1ebe5d 55%, #128c4a);
-  box-shadow: 0 18px 34px -14px rgba(18, 140, 74, 0.75), 0 4px 12px -4px rgba(6, 59, 57, 0.25);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
   opacity: 0;
   translate: 0 20px;
   scale: 0.8;
   pointer-events: none;
-  transition: opacity 0.5s, translate 0.7s var(--ease-out), scale 0.7s var(--ease-out), box-shadow 0.3s;
+  transition: opacity 0.5s, translate 0.7s var(--ease-out), scale 0.7s var(--ease-out);
 }
-.wa-float.is-ready { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; transition-delay: 0.9s; }
-.wa-float.is-ready:hover { transition-delay: 0s; box-shadow: 0 22px 40px -14px rgba(18, 140, 74, 0.9); }
+/* above the header (100) while open so the backdrop covers everything */
+.sfab.is-open { z-index: 120; }
+.sfab.is-ready { opacity: 1; translate: 0 0; scale: 1; transition-delay: 0.9s; }
+.sfab.is-ready .sfab__toggle { pointer-events: auto; }
 
-.wa-float__icon { position: relative; z-index: 1; display: grid; place-items: center; width: 60px; height: 60px; flex: none; }
-.wa-float__icon svg { width: 30px; height: 30px; transition: rotate 0.5s var(--ease-out); }
-.wa-float:hover .wa-float__icon svg { rotate: -12deg; }
-
-/* label slides out on hover (desktop) */
-.wa-float__label {
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: 0.95rem;
-  font-weight: 700;
+/* ---- backdrop (a sibling: .sfab is transformed, so a fixed child would be trapped in it) ---- */
+.sfab-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  background: rgba(0, 0, 0, 0.72);
   opacity: 0;
-  transition: max-width 0.5s var(--ease-out), opacity 0.3s, padding 0.5s var(--ease-out);
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0s 0.35s;
 }
-.wa-float:hover .wa-float__label,
-.wa-float:focus-visible .wa-float__label { max-width: 160px; opacity: 1; padding-left: 1.3rem; }
+.sfab-overlay.is-open { opacity: 1; visibility: visible; transition: opacity 0.35s, visibility 0s; }
 
-/* soft pulse ring */
-.wa-float__pulse {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 60px;
-  height: 60px;
+/* ---- main toggle ---- */
+.sfab__toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--sfab);
+  height: var(--sfab);
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background: #25d366;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(150deg, #1fa59b, #0f7c74 55%, #0b4f4b);
+  box-shadow: 0 10px 22px -10px rgba(11, 79, 75, 0.8), 0 3px 8px -3px rgba(6, 59, 57, 0.3);
+  transition: box-shadow 0.3s, background 0.3s;
+}
+.sfab__toggle:hover { box-shadow: 0 14px 28px -10px rgba(11, 79, 75, 0.95); }
+.sfab__toggle:focus-visible { outline: 3px solid #25d3c4; outline-offset: 3px; }
+.sfab.is-open .sfab__toggle { background: #fff; color: #0b3b38; }
+
+/* support <-> close icon swap */
+.sfab__ico {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.25s, rotate 0.4s var(--ease-out), scale 0.4s var(--ease-out);
+}
+.sfab__ico--close { opacity: 0; rotate: -90deg; scale: 0.6; }
+.sfab.is-open .sfab__ico--support { opacity: 0; rotate: 90deg; scale: 0.6; }
+.sfab.is-open .sfab__ico--close { opacity: 1; rotate: 0deg; scale: 1; }
+
+/* soft pulse ring while closed */
+.sfab__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #1fa59b;
   opacity: 0;
-  animation: wa-pulse 2.8s ease-out 2s infinite;
+  animation: sfab-pulse 2.8s ease-out 2s infinite;
 }
-@keyframes wa-pulse {
-  0% { transform: scale(1); opacity: 0.45; }
-  70%, 100% { transform: scale(1.7); opacity: 0; }
+@keyframes sfab-pulse {
+  0% { transform: scale(1); opacity: 0.4; }
+  70%, 100% { transform: scale(1.45); opacity: 0; }
 }
+
+/* ---- menu (WhatsApp + Call) ---- */
+.sfab__menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sfab__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  opacity: 0;
+  translate: 0 14px;
+  scale: 0.6;
+  pointer-events: none;
+  transition: opacity 0.25s, translate 0.35s var(--ease-out), scale 0.35s var(--ease-out);
+}
+/* nearest item pops first on open, last on close */
+.sfab__menu li:last-child .sfab__item { transition-delay: 0s; }
+.sfab__menu li:first-child .sfab__item { transition-delay: 0.04s; }
+.sfab.is-open .sfab__item { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
+.sfab.is-open .sfab__menu li:last-child .sfab__item { transition-delay: 0.02s; }
+.sfab.is-open .sfab__menu li:first-child .sfab__item { transition-delay: 0.08s; }
+
+.sfab__dot {
+  display: grid;
+  place-items: center;
+  width: var(--sfab);
+  height: var(--sfab);
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 10px 20px -10px rgba(6, 59, 57, 0.6);
+  transition: scale 0.25s var(--ease-out);
+}
+.sfab__dot svg { width: 22px; height: 22px; }
+.sfab__item:hover .sfab__dot { scale: 1.08; }
+.sfab__item:focus-visible { outline: none; }
+.sfab__item:focus-visible .sfab__dot { outline: 3px solid #25d3c4; outline-offset: 3px; }
+.sfab__item--wa .sfab__dot { background: linear-gradient(150deg, #2fe07a, #1ebe5d 55%, #128c4a); }
+.sfab__item--call .sfab__dot { background: linear-gradient(150deg, #1fa59b, #0f7c74 55%, #0b4f4b); }
+
+/* label pill next to each option */
+.sfab__tip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #0b3b38;
+  background: #fff;
+  box-shadow: 0 8px 20px -10px rgba(6, 59, 57, 0.45);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .wa-float__pulse { animation: none; }
-}
-@media (hover: none) {
-  .wa-float__label { display: none; }
+  .sfab__pulse { animation: none; }
+  .sfab__ico, .sfab__item, .sfab-overlay { transition-duration: 0.01s; }
 }
 @media (max-width: 560px) {
-  .wa-float { height: 54px; }
-  .wa-float__icon, .wa-float__pulse { width: 54px; height: 54px; }
-  .wa-float__icon svg { width: 27px; height: 27px; }
+  .sfab { --sfab: 44px; right: 10px; bottom: 10px; } /* 44px = minimum comfortable tap size */
 }
