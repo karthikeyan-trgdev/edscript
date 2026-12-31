@@ -70,6 +70,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.9rem, 1.6vw, 1.5rem);
 }
+
 .hm-work__card {
   position: relative;
   overflow: hidden;
@@ -255,6 +256,11 @@
     linear-gradient(180deg, #f4fbfa 0%, rgba(244, 251, 250, 0.88) 14%, rgba(255, 255, 255, 0.82) 50%, rgba(244, 251, 250, 0.9) 86%, #f4fbfa 100%),
     url('../../../assets/images/way-bg.webp') center / cover no-repeat;
 }
+/* the method is split in two on the home page: Learn/Make/Prove above Programs,
+   the learner journey below it, so each half needs less space at its open edge */
+.way.way--home:not(.way--journey) { padding-bottom: clamp(24px, 4vh, 48px); }
+.way.way--home.way--journey { padding-top: clamp(40px, 7vh, 80px); }
+.way--journey .way__steps-label { margin-top: 0; }
 
 /* ---- section seams: every home section fades to the same soft teal-white at its top and
    bottom edge (Programs and FAQ already do), so the sections merge into one another ---- */

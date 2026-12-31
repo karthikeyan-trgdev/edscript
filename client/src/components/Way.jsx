@@ -13,7 +13,10 @@ const icons = {
 };
 
 // data defaults to the About page copy; the home page passes its own (content.home.method)
-export default function Way({ data: way = content.way, className = "" }) {
+// part: 'all' (About page) | 'method' (heading + Learn/Make/Prove) | 'journey' (learner journey steps + built-in chips)
+export default function Way({ data: way = content.way, className = "", part = 'all' }) {
+  const showHead = part !== 'journey';
+  const showSteps = part !== 'method';
   const root = useRef(null);
 
   useLayoutEffect(() => {
@@ -24,21 +27,32 @@ export default function Way({ data: way = content.way, className = "" }) {
           scrollTrigger: { trigger: root.current, start: 'top 72%', once: true },
           defaults: { ease: 'expo.out' },
         });
-        tl.from('.way__eyebrow', { opacity: 0, y: 14, duration: 0.8 })
-          // the three words land one after another: learn → create → lead
-          .from('.way__word-inner', { yPercent: 115, rotate: 3, duration: 1.1, stagger: 0.14 }, 0.1)
-          .fromTo('.way__pillar', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12, clearProps: 'transform,opacity' }, 0.3)
+        if (showHead) {
+          tl.from('.way__eyebrow', { opacity: 0, y: 14, duration: 0.8 })
+            // the three words land one after another: learn → create → lead
+            .from('.way__word-inner', { yPercent: 115, rotate: 3, duration: 1.1, stagger: 0.14 }, 0.1);
+          if (way.pillars) tl.fromTo('.way__pillar', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12, clearProps: 'transform,opacity' }, 0.3);
+        }
+        if (showSteps) {
+          const at = showHead ? 0.4 : 0;
+          if (way.stepsLabel) tl.from('.way__steps-label', { opacity: 0, y: 14, duration: 0.8 }, at);
           // then the path draws across and the five steps land along it
-          .fromTo('.way__line-fill', { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: 'power2.inOut', clearProps: 'transform' }, 0.4)
-          .fromTo('.way__step', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, stagger: 0.16, clearProps: 'transform,opacity' }, 0.45)
-          .fromTo('.way__chip', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, clearProps: 'transform,opacity' }, 1.2);
+          tl.fromTo('.way__line-fill', { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: 'power2.inOut', clearProps: 'transform' }, at)
+            .fromTo('.way__step', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, stagger: 0.16, clearProps: 'transform,opacity' }, at + 0.05)
+            .fromTo('.way__chip', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, clearProps: 'transform,opacity' }, at + 0.8);
+        }
       });
     }, root);
     return () => ctx.revert();
-  }, []);
+  }, [showHead, showSteps, way.pillars, way.stepsLabel]);
 
   return (
-    <section className={`way ${className}`.trim()} id="way" ref={root} aria-labelledby="way-title">
+    <section
+      className={`way ${className}`.trim()}
+      id={part === 'journey' ? 'journey' : 'way'}
+      ref={root}
+      aria-labelledby={part === 'journey' ? 'journey-title' : 'way-title'}
+    >
       <div className="way__bg" aria-hidden="true">
         <svg className="way__wave way__wave--left" viewBox="0 0 600 300" preserveAspectRatio="none">
           <path d="M0 120C120 60 260 70 380 150S560 260 600 300H0Z" />
@@ -49,6 +63,7 @@ export default function Way({ data: way = content.way, className = "" }) {
       </div>
 
       <div className="container">
+        {showHead && (
         <header className="way__head">
           <p className="eyebrow way__eyebrow">{way.eyebrow}</p>
           <h2 className="way__title" id="way-title">
@@ -63,8 +78,9 @@ export default function Way({ data: way = content.way, className = "" }) {
           </h2>
           {way.lead && <p className="way__lead">{way.lead}</p>}
         </header>
+        )}
 
-        {way.pillars && (
+        {showHead && way.pillars && (
           <ol className="way__pillars">
             {way.pillars.map((p, i) => {
               const Icon = icons[p.icon] || Sparkles;
@@ -81,7 +97,13 @@ export default function Way({ data: way = content.way, className = "" }) {
           </ol>
         )}
 
-        {way.stepsLabel && <p className="way__steps-label">{way.stepsLabel}</p>}
+        {showSteps && (
+        <>
+        {way.stepsLabel && (
+          part === 'journey'
+            ? <h2 className="way__steps-label" id="journey-title">{way.stepsLabel}</h2>
+            : <p className="way__steps-label">{way.stepsLabel}</p>
+        )}
 
         <ol className="way__steps">
           <li className="way__line" aria-hidden="true"><span className="way__line-fill" /></li>
@@ -116,6 +138,8 @@ export default function Way({ data: way = content.way, className = "" }) {
             })}
           </ul>
         </div>
+        </>
+        )}
       </div>
     </section>
   );

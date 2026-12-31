@@ -18,8 +18,9 @@ export default function HomePage({ ready }) {
   return (
     <>
       <Hero ready={ready} />
-      <Way data={home.method} className="way--home" />
+      <Way data={home.method} className="way--home" part="method" />
       <Programs />
+      <Way data={home.method} className="way--home way--journey" part="journey" />
       <Coaches />
       <WorkShowcase />
       <GoFurther />
