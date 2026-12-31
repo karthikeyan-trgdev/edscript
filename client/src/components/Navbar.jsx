@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Send, Video, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, ClipboardPenLine, Menu, Video, X } from 'lucide-react';
 import content from '@shared/content.json';
 import logo from '@assets/images/logo/ed-script-logo.png';
 import { useLocation } from 'react-router-dom';
@@ -222,9 +222,9 @@ export default function Navbar({ ready }) {
               <span>Apply Now</span>
               <ArrowUpRight className="btn__arrow" size={20} strokeWidth={2.4} />
             </a>
-            {/* phones only: compact Apply Now icon (paper plane) beside the menu button */}
+            {/* phones only: compact Apply Now icon (application form) beside the menu button */}
             <a href="/register" className="nav__apply" aria-label="Apply Now" onClick={(e) => nav(e, '/register')}>
-              <Send size={20} strokeWidth={2.2} aria-hidden="true" />
+              <ClipboardPenLine size={21} strokeWidth={2.1} aria-hidden="true" />
             </a>
             <button
               type="button"

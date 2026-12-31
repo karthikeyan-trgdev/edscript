@@ -211,7 +211,7 @@
   box-shadow: 0 8px 18px -8px rgba(11, 79, 75, 0.75);
   transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
 }
-.nav__apply svg { translate: -1px 1px; } /* optical centre for the plane */
+
 .nav__apply:active { transform: scale(0.94); }
 .nav__apply:focus-visible { outline: 3px solid #25d3c4; outline-offset: 3px; }
 

@@ -48,8 +48,10 @@
   cursor: pointer;
   background: linear-gradient(150deg, #1fa59b, #0f7c74 55%, #0b4f4b);
   box-shadow: 0 10px 22px -10px rgba(11, 79, 75, 0.8), 0 3px 8px -3px rgba(6, 59, 57, 0.3);
-  transition: box-shadow 0.3s, background 0.3s;
+  transition: box-shadow 0.3s, background 0.3s, opacity 0.3s;
 }
+/* fades to 50% while the page scrolls, so it hides less of the content behind it */
+.sfab.is-scrolling .sfab__toggle { opacity: 0.5; }
 .sfab__toggle:hover { box-shadow: 0 14px 28px -10px rgba(11, 79, 75, 0.95); }
 .sfab__toggle:focus-visible { outline: 3px solid #25d3c4; outline-offset: 3px; }
 .sfab.is-open .sfab__toggle { background: #fff; color: #0b3b38; }

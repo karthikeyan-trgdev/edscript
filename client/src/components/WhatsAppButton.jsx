@@ -11,6 +11,7 @@ const { phone } = content.footer.contact;
 // Numbers + WhatsApp message come from content.json -> footer.contact.
 export default function WhatsAppButton({ ready }) {
   const [open, setOpen] = useState(false);
+  const [scrolling, setScrolling] = useState(false);
   const root = useRef(null);
 
   // close on outside tap / Escape
@@ -26,13 +27,25 @@ export default function WhatsAppButton({ ready }) {
     };
   }, [open]);
 
+  // half-transparent while the page is scrolling, back to full once scrolling stops
+  useEffect(() => {
+    let t;
+    const onScroll = () => {
+      setScrolling(true);
+      clearTimeout(t);
+      t = setTimeout(() => setScrolling(false), 250);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); clearTimeout(t); };
+  }, []);
+
   const tab = open ? 0 : -1;
 
   return (
     <>
     {/* dark backdrop while the options are open; tap it to close */}
     <div className={`sfab-overlay ${open ? 'is-open' : ''}`} aria-hidden="true" onClick={() => setOpen(false)} />
-    <div ref={root} className={`sfab ${ready ? 'is-ready' : ''} ${open ? 'is-open' : ''}`}>
+    <div ref={root} className={`sfab ${ready ? 'is-ready' : ''} ${open ? 'is-open' : ''} ${scrolling && !open ? 'is-scrolling' : ''}`}>
       <ul className="sfab__menu" id="sfab-menu" aria-hidden={!open}>
         <li>
           <a
